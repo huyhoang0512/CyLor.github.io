@@ -1,0 +1,316 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>8/3 Diệu Thuý</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:radial-gradient(circle at bottom,#0b0f2b,#000);
+}
+
+/* chữ happy women's day */
+
+.title-top{
+position:absolute;
+top:35%;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+color:#ffb6d9;
+font-weight:bold;
+text-shadow:0 0 10px #ffb6d9,0 0 20px #ffb6d9;
+animation:fadeIn 3s;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* sao */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3}
+to{opacity:1}
+}
+
+/* sao băng */
+
+.shooting-star{
+position:absolute;
+width:3px;
+height:150px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:shoot 1.6s linear forwards;
+}
+
+@keyframes shoot{
+
+0%{
+opacity:1;
+transform:translate(0,0) rotate(45deg);
+}
+
+100%{
+opacity:0;
+transform:translate(-900px,900px) rotate(45deg);
+}
+
+}
+
+/* hoa */
+
+.flower{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+font-size:120px;
+animation:bloom 3s forwards;
+}
+
+@keyframes bloom{
+to{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* thỏ */
+
+.rabbit{
+position:absolute;
+font-size:40px;
+animation:jump 1s infinite alternate;
+}
+
+.rabbit.left{
+left:42%;
+top:65%;
+}
+
+.rabbit.right{
+right:42%;
+top:65%;
+}
+
+@keyframes jump{
+from{transform:translateY(0)}
+to{transform:translateY(-25px)}
+}
+
+/* thư */
+
+.mail{
+position:absolute;
+top:72%;
+left:50%;
+transform:translateX(-50%);
+font-size:38px;
+cursor:pointer;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{filter:drop-shadow(0 0 2px pink);}
+to{filter:drop-shadow(0 0 15px pink);}
+}
+
+/* khung thư */
+
+.letter{
+
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+
+width:420px;
+
+background:white;
+color:black;
+
+padding:30px;
+
+border-radius:16px;
+
+box-shadow:0 0 40px pink;
+
+transition:0.4s;
+
+}
+
+.letter.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.title{
+text-align:center;
+color:#ff69b4;
+font-size:23px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.close{
+position:absolute;
+top:10px;
+left:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.signature{
+text-align:right;
+margin-top:15px;
+}
+
+.continue{
+text-align:center;
+margin-top:20px;
+color:#ff69b4;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* bóng bay */
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:32px;
+animation:fly 7s linear forwards;
+}
+
+@keyframes fly{
+to{
+transform:translateY(-130vh);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://files.catbox.moe/8w1q3k.mp3">
+</audio>
+
+<div class="title-top">Happy Women's Day</div>
+
+<div class="flower">🌸</div>
+
+<div class="rabbit left">🐰</div>
+<div class="rabbit right">🐰</div>
+
+<div class="mail" onclick="openLetter()">✉️</div>
+
+<div class="letter" id="letter">
+
+<div class="close" onclick="closeLetter()">X</div>
+
+<div class="title">Gửi nàng công chúa nhỏ</div>
+
+<p>
+Chúc Công chúa nhỏ Diệu Thuý một ngày 8/3 thật vui.
+Mong rằng nụ cười của em sẽ luôn rực rỡ như ánh nắng mùa thu,
+để mỗi ngày trôi qua đều nhẹ nhàng và ngập tràn những điều hạnh phúc nhất.
+</p>
+
+<div class="signature">
+Huy Hoàng (CyLor)
+</div>
+
+<div class="continue" onclick="balloons()">Tiếp tục</div>
+
+</div>
+
+<script>
+
+/* tạo sao */
+
+for(let i=0;i<300;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* sao băng */
+
+setInterval(()=>{
+
+let s=document.createElement("div");
+
+s.className="shooting-star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*40+"vh";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),1600);
+
+},600);
+
+/* mở thư */
+
+function openLetter(){
+document.getElementById("letter").classList.add("show");
+}
+
+/* đóng thư */
+
+function closeLetter(){
+document.getElementById("letter").classList.remove("show");
+}
+
+/* bóng bay */
+
+function balloons(){
+
+for(let i=0;i<40;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML=Math.random()>0.5?"🎈":"💗";
+
+b.style.left=Math.random()*500+"vw";
+
+document.body.appendChild(b);
+
+setTimeout(()=>b.remove(),100000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
